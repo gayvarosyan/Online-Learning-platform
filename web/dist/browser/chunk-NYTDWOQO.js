@@ -1,0 +1,1 @@
+import{Ma as i,V as r,mc as o}from"./chunk-PL7HLHXE.js";var a={PENDING:"common.statusPending",COMPLETED:"common.statusCompleted",FAILED:"common.statusFailed"},s=class e{i18n=r(o);transform(n){if(!n)return"";let t=a[n];return t?this.i18n.translate(t):n}static \u0275fac=function(t){return new(t||e)};static \u0275pipe=i({name:"paymentStatus",type:e,pure:!1})};export{s as a};

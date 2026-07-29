@@ -1,0 +1,26 @@
+server:
+  port: 8086
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+app:
+  aws:
+    region: ${AWS_REGION:us-east-1}
+    cloudwatch:
+      log-group: ${CLOUDWATCH_LOG_GROUP:/learnhub/chat-service}
+    dynamodb:
+      region: ${AWS_REGION:us-east-1}
+      endpoint: ${DYNAMODB_ENDPOINT:}
+      messages-table: ${DYNAMODB_MESSAGES_TABLE:chat_messages}
+      conversations-table: ${DYNAMODB_CONVERSATIONS_TABLE:chat_conversations}
+      presence-table: ${DYNAMODB_PRESENCE_TABLE:chat_presence}
+    s3:
+      bucket: ${CHAT_S3_BUCKET:learnhub-chat-assets}
+      region: ${AWS_REGION:us-east-1}
+      signed-url-ttl-minutes: ${AWS_S3_SIGNED_URL_TTL_MINUTES:15}
+      endpoint: ${AWS_S3_ENDPOINT:}
+      public-endpoint: ${AWS_S3_PUBLIC_ENDPOINT:}

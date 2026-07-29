@@ -1,0 +1,1 @@
+import{Ma as i,V as t,mc as o}from"./chunk-PL7HLHXE.js";var m={STUDENT:"common.roleStudent",INSTRUCTOR:"common.roleInstructor",ADMIN:"common.roleAdmin"},s=class e{i18n=t(o);transform(r){if(!r)return"";let n=m[r];return n?this.i18n.translate(n):r}static \u0275fac=function(n){return new(n||e)};static \u0275pipe=i({name:"roleLabel",type:e,pure:!1})};export{s as a};

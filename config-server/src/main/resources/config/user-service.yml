@@ -1,0 +1,37 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/userdb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+
+app:
+  kafka:
+    topics:
+      user-created: user-created
+      password-reset-requested: password-reset-requested
+  jwt:
+    secret: ${JWT_SECRET:learnhub-online-learning-platform-development-secret-key-change-me-0123456789}
+    expiration: ${JWT_EXPIRATION:86400000}
+  aws:
+    region: ${AWS_REGION:us-east-1}
+    cloudwatch:
+      log-group: ${CLOUDWATCH_LOG_GROUP:/learnhub/user-service}
+    s3:
+      bucket: ${AWS_S3_BUCKET:learnhub-user-assets}
+      region: ${AWS_REGION:us-east-1}
+      signed-url-ttl-minutes: ${AWS_S3_SIGNED_URL_TTL_MINUTES:15}
+      endpoint: ${AWS_S3_ENDPOINT:}
+      public-endpoint: ${AWS_S3_PUBLIC_ENDPOINT:}

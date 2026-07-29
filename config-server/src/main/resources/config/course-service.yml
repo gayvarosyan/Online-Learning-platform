@@ -1,0 +1,33 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/coursedb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+app:
+  kafka:
+    topics:
+      class-group-invite-created: class-group-invite-created
+  aws:
+    region: ${AWS_REGION:us-east-1}
+    cloudwatch:
+      log-group: ${CLOUDWATCH_LOG_GROUP:/learnhub/course-service}
+    s3:
+      bucket: ${COURSE_S3_BUCKET:learnhub-course-assets}
+      region: ${AWS_REGION:us-east-1}
+      signed-url-ttl-minutes: ${AWS_S3_SIGNED_URL_TTL_MINUTES:15}
+      endpoint: ${AWS_S3_ENDPOINT:}
+      public-endpoint: ${AWS_S3_PUBLIC_ENDPOINT:}

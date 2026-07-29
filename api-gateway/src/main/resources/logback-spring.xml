@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+
+    <springProperty scope="context" name="serviceName" source="spring.application.name" defaultValue="api-gateway" />
+    <springProperty scope="context" name="awsRegion" source="app.aws.region" defaultValue="us-east-1" />
+    <springProperty scope="context" name="cloudWatchLogGroup" source="app.aws.cloudwatch.log-group" defaultValue="/learnhub/api-gateway" />
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <includeContext>false</includeContext>
+            <includeMdc>true</includeMdc>
+            <customFields>{"service":"${serviceName}"}</customFields>
+        </encoder>
+    </appender>
+
+    <appender name="CLOUDWATCH" class="com.learnhub.apigateway.logging.CloudWatchLogAppender">
+        <region>${awsRegion}</region>
+        <logGroup>${cloudWatchLogGroup}</logGroup>
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <includeContext>false</includeContext>
+            <includeMdc>true</includeMdc>
+            <customFields>{"service":"${serviceName}"}</customFields>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="CLOUDWATCH" />
+    </root>
+</configuration>

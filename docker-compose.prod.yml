@@ -1,0 +1,47 @@
+# Production/CI override: replaces the local `build:` directives in
+# docker-compose.yml with pre-built images pulled from GHCR.
+#
+# Usage (used by the deploy step in .github/workflows/ci-cd.yml):
+#   IMAGE_PREFIX=ghcr.io/<owner>/<repo> \
+#     docker compose -f docker-compose.yml -f docker-compose.prod.yml pull
+#   IMAGE_PREFIX=ghcr.io/<owner>/<repo> \
+#     docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Every image is deployed at the :latest tag (each build also pushes a
+# :<git-sha> tag to GHCR for traceability/rollback, but the deploy step
+# always runs latest). The web image comes from the separate
+# online-learning-frontend repo/pipeline, so it isn't tied to this repo's
+# commit sha.
+#
+# For plain local development, keep using `docker compose up --build`
+# with just docker-compose.yml — this file is not needed for that.
+services:
+  config-server:
+    image: ${IMAGE_PREFIX:-ghcr.io/OWNER/REPO}-config-server:latest
+
+  eureka-server:
+    image: ${IMAGE_PREFIX:-ghcr.io/OWNER/REPO}-eureka-server:latest
+
+  api-gateway:
+    image: ${IMAGE_PREFIX:-ghcr.io/OWNER/REPO}-api-gateway:latest
+
+  user-service:
+    image: ${IMAGE_PREFIX:-ghcr.io/OWNER/REPO}-user-service:latest
+
+  course-service:
+    image: ${IMAGE_PREFIX:-ghcr.io/OWNER/REPO}-course-service:latest
+
+  enrollment-service:
+    image: ${IMAGE_PREFIX:-ghcr.io/OWNER/REPO}-enrollment-service:latest
+
+  notification-service:
+    image: ${IMAGE_PREFIX:-ghcr.io/OWNER/REPO}-notification-service:latest
+
+  payment-service:
+    image: ${IMAGE_PREFIX:-ghcr.io/OWNER/REPO}-payment-service:latest
+
+  chat-service:
+    image: ${IMAGE_PREFIX:-ghcr.io/OWNER/REPO}-chat-service:latest
+
+  web:
+    image: ${FRONTEND_IMAGE:-ghcr.io/OWNER/online-learning-frontend}:latest

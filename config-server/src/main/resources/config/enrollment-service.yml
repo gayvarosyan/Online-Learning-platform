@@ -1,0 +1,56 @@
+server:
+  port: 8083
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/enrollmentdb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+app:
+  kafka:
+    topics:
+      enrollment-created: enrollment-created
+  aws:
+    region: ${AWS_REGION:us-east-1}
+    cloudwatch:
+      log-group: ${CLOUDWATCH_LOG_GROUP:/learnhub/enrollment-service}
+  ai:
+    lm-studio:
+      base-url: ${LM_STUDIO_URL:http://127.0.0.1:1234}
+      model: ${LM_STUDIO_MODEL:local-model}
+      timeout-millis: 90000
+      temperature: 0.8
+      max-tokens: 1200
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      userClient:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+      courseClient:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+  timelimiter:
+    instances:
+      userClient:
+        timeout-duration: 4s
+      courseClient:
+        timeout-duration: 4s
+
+feign:
+  circuitbreaker:
+    enabled: true

@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: chat-service
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+
+app:
+  aws:
+    dynamodb:
+      region: us-east-1
+      messages-table: chat_messages_test
+      conversations-table: chat_conversations_test
+    s3:
+      bucket: learnhub-user-assets-test
+      region: us-east-1
+      signed-url-ttl-minutes: 15
